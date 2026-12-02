@@ -2,7 +2,7 @@
 
 namespace CirclicalBehatFixtures\Command;
 
-use CirclicalBehatFixtures\Instantiator\PrivacySwitchInstantiator;
+use CirclicalBehatFixtures\Logger\OutputLogger;
 use Doctrine\ORM\EntityManager;
 use CirclicalBehatFixtures\Loader\AliceFixtureLoader;
 use Symfony\Component\Console\Command\Command;
@@ -13,6 +13,7 @@ use Doctrine\Common\DataFixtures\Executor\ORMExecutor;
 use Doctrine\Common\DataFixtures\Purger\ORMPurger;
 use Doctrine\Common\DataFixtures\Loader as FixtureLoader;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
+use Psr\Log\LoggerAwareInterface;
 
 class FixturesLoadCommand extends Command
 {
@@ -69,11 +70,11 @@ EOT
             ->addOption('auto', null, InputOption::VALUE_NONE, 'Assume automatic mode, answer yes to all questions');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         if (!$input->getOption('auto') && $input->isInteractive() && !$input->getOption('append')
             && !$this->askConfirmation($input, $output, '<question>Careful, database will be purged. Do you want to continue y/N ?</question>', false)) {
-            return;
+            return 0;
         }
 
         $purger = new ORMPurger($this->entityManager, $this->excludedTables);
@@ -90,10 +91,13 @@ EOT
         }
 
         $executor = new ORMExecutor($this->entityManager, $purger);
+        // doctrine/data-fixtures 1.6+ expects a PSR-3 logger; older releases only accept a callable
         $executor->setLogger(
-            static function ($message) use ($output) {
-                $output->writeln(sprintf('  <comment>></comment> <info>%s</info>', $message));
-            }
+            $executor instanceof LoggerAwareInterface
+                ? new OutputLogger($output)
+                : static function ($message) use ($output) {
+                    $output->writeln(sprintf(OutputLogger::FORMAT, $message));
+                }
         );
         $executor->execute($loader->getFixtures(), $input->getOption('append'));
 
@@ -102,7 +106,7 @@ EOT
 
     private function askConfirmation(InputInterface $input, OutputInterface $output, string $question, bool $default): bool
     {
-        $dialog = $this->getHelperSet()->get('dialog');
+        $dialog = $this->getHelperSet()->get('question');
         $question = new ConfirmationQuestion($question, $default);
 
         return $dialog->ask($input, $output, $question);

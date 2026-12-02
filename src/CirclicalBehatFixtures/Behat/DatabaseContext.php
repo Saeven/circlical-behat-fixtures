@@ -10,7 +10,7 @@ class DatabaseContext implements Context
     private string $commandPrefix;
     private ?string $doctrineScript;
 
-    public function __construct(string $doctrineScript = null)
+    public function __construct(?string $doctrineScript = null)
     {
         $this->appendFixture = false;
         $commandPrefixFile = getcwd() . DIRECTORY_SEPARATOR . 'circlical-fixtures-cmd-prefix';
