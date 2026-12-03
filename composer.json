@@ -21,7 +21,7 @@
         }
     ],
     "require": {
-        "php": "^7.4.0",
+        "php": "^7.4.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
         "laminas/laminas-servicemanager": "^3.0",
         "laminas/laminas-mvc": "^3.0",
         "laminas/laminas-loader": "@stable",
@@ -30,22 +30,26 @@
         "doctrine/common": "2.*||3.*",
         "doctrine/orm": "^2.5||2.6.*",
         "doctrine/persistence": "@stable",
-        "doctrine/doctrine-orm-module": "^1.1||2.1.*||4.*",
-        "doctrine/doctrine-module": "^1.2||2.1.*||4.*",
+        "doctrine/doctrine-orm-module": "^1.1||2.1.*||4.*||^6.3",
+        "doctrine/doctrine-module": "^1.2||2.1.*||4.*||^6.3",
         "doctrine/data-fixtures": "@stable",
         "nelmio/alice": "@stable",
         "behat/behat": "3.*@stable",
         "symfony/console": "*",
-        "laminas/laminas-dependency-plugin": "^2.1"
+        "psr/log": "^1.0 || ^2.0 || ^3.0"
     },
     "require-dev": {
-        "phpspec/phpspec": "6.1.*",
-        "friends-of-phpspec/phpspec-code-coverage": "@stable",
-        "codacy/coverage": "^1.0"
+        "phpspec/phpspec": "6.1.* || ^7.0 || ^8.0",
+        "friends-of-phpspec/phpspec-code-coverage": "@stable"
     },
     "autoload": {
         "psr-0": {
             "CirclicalBehatFixtures\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Spec\\CirclicalBehatFixtures\\": "spec/CirclicalBehatFixtures/"
         }
     }
 }

@@ -1,0 +1,7 @@
+suites:
+  CirclicalBehatFixtures:
+    namespace: CirclicalBehatFixtures
+    spec_prefix: Spec
+    src_path: src
+    spec_path: .
+formatter.name: pretty

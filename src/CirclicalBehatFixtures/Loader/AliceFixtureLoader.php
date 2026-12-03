@@ -42,7 +42,7 @@ final class AliceFixtureLoader implements FixtureInterface
         $this->fixtures[] = $fixtureId;
     }
 
-    public function load(ObjectManager $manager)
+    public function load(ObjectManager $manager): void
     {
         $fileList = [];
         foreach ($this->fixtures as $fixture) {

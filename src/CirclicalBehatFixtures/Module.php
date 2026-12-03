@@ -16,7 +16,7 @@ class Module implements AutoloaderProviderInterface, ConfigProviderInterface
         return [
             StandardAutoloader::class => [
                 'namespaces' => [
-                    __NAMESPACE__ => __DIR__ . '/src/' . __NAMESPACE__,
+                    __NAMESPACE__ => __DIR__,
                 ],
             ],
         ];
